@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Ramen Hanabi</title>
+    <link rel="stylesheet" href="ramen.css">
+</head>
+<body>
+
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-bowl">🍜</div>
+        <p>Cargando...</p>
+    </div>
+
+    <nav>
+        <a class="logo" href="ramen.html">Ramen <span>Hanabi</span></a>
+        <ul>
+            <li><a href="ramen.html">Inicio</a></li>
+            <li><a href="acerca.html">Acerca de</a></li>
+            <li><a href="menu.html">Menú</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html" class="active">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <section>
+            <h2 class="section-title">Contacto y reservas</h2>
+            <p class="section-sub">— いらっしゃいませ —</p>
+            <div class="contacto-grid">
+                <div>
+                    <div class="info-item">
+                        <h4>📍 Dirección</h4>
+                        <p>Av. Sakura 123, Barrio Japonés</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🕐 Horario</h4>
+                        <p>Lun – Sáb: 12:00 – 22:00<br>Dom: 13:00 – 20:00</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📞 Teléfono</h4>
+                        <p>+56 9 1234 5678</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>💬 Redes</h4>
+                        <p>@ramenhanabi</p>
+                    </div>
+                </div>
+                <form id="reserva-form">
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="tel" placeholder="Teléfono" required>
+                    <input type="email" placeholder="Correo electrónico">
+                    <input type="number" placeholder="Número de personas" min="1" max="20" required>
+                    <textarea rows="4" placeholder="Cuéntanos sobre alergias o celebraciones..."></textarea>
+                    <button type="submit" class="btn">Reservar mesa</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ramen Hanabi &copy; 2026 · Hecho con <span>♥</span> y mucho caldo · <span>旨い</span></p>
+    </footer>
+
+    <script src="ramen.js"></script>
+    <script>
+        document.getElementById('reserva-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = e.target.querySelector('input').value;
+            alert('¡Gracias ' + nombre + '! Tu reserva en Ramen Hanabi ha sido solicitada. ありがとうございます!');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

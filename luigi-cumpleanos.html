@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!Feliz Cumpleanos! - Luigi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Press+Start&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star-bg {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.5); }
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* Luigi Pixel Art - High Res True Pixel Art */
+        .luigi-showcase {
+            position: relative;
+            width: 320px;
+            height: 440px;
+        }
+
+        .luigi-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(0, 200, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .luigi-pixel {
+            position: relative;
+            width: 256px;
+            height: 352px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(64, 4px);
+            grid-template-rows: repeat(88, 4px);
+            image-rendering: pixelated;
+        }
+
+        .pixel {
+            width: 4px;
+            height: 4px;
+        }
+
+        /* Pixel colors */
+        .p-green { background: #00c853; }
+        .p-green-dark { background: #00a844; }
+        .p-green-darker { background: #007830; }
+        .p-green-light { background: #00e676; }
+        .p-skin { background: #ffcc80; }
+        .p-skin-dark { background: #ffb74d; }
+        .p-skin-darker { background: #e6a860; }
+        .p-blue { background: #2979ff; }
+        .p-blue-dark { background: #1565c0; }
+        .p-blue-darker { background: #0d47a1; }
+        .p-brown { background: #6d4c41; }
+        .p-brown-dark { background: #4e342e; }
+        .p-brown-darker { background: #3e2723; }
+        .p-mustache { background: #5d4037; }
+        .p-mustache-dark { background: #3e2723; }
+        .p-black { background: #1a1a1a; }
+        .p-white { background: #fff; }
+        .p-yellow { background: #ffd700; }
+        .p-gold { background: #ffb300; }
+        .p-orange { background: #ff9800; }
+        .p-transparent { background: transparent; }
+
+        /* Cake Section */
+        .cake-section {
+            text-align: center;
+        }
+
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .cake {
+            position: relative;
+            width: 160px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .cake-layer {
+            position: absolute;
+            bottom: 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cake-1 {
+            width: 160px;
+            height: 50px;
+            background: linear-gradient(180deg, #ff6b6b 0%, #ee5a5a 100%);
+            border: 4px solid #d63031;
+        }
+
+        .cake-2 {
+            width: 120px;
+            height: 45px;
+            bottom: 45px;
+            left: 20px;
+            background: linear-gradient(180deg, #51cf66 0%, #40c057 100%);
+            border: 4px solid #2f9e44;
+        }
+
+        .cake-3 {
+            width: 80px;
+            height: 40px;
+            bottom: 85px;
+            left: 40px;
+            background: linear-gradient(180deg, #ffd43b 0%, #fcc419 100%);
+            border: 4px solid #f08c00;
+        }
+
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(180deg, #fff 0%, #e0e0e0 100%);
+            border-radius: 4px;
+            bottom: 120px;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: linear-gradient(180deg, #ff9800 0%, #f57c00 50%, #e65100 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flame 0.3s ease-in-out infinite alternate;
+            box-shadow: 0 0 20px #ff9800, 0 0 40px #ff5722;
+        }
+
+        .candle-1 { left: 55px; }
+        .candle-2 { left: 75px; }
+        .candle-3 { left: 95px; }
+
+        @keyframes flame {
+            0% { transform: translateX(-50%) scaleY(1) rotate(-5deg); }
+            100% { transform: translateX(-50%) scaleY(1.2) rotate(5deg); }
+        }
+
+        /* Input Section */
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .input-section label {
+            display: block;
+            font-size: 11px;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .input-section input {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            padding: 18px 30px;
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-align: center;
+            outline: none;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        .input-section input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .input-section input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .celebrate-btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            padding: 20px 40px;
+            margin-top: 25px;
+            background: linear-gradient(180deg, #00c853 0%, #00a844 100%);
+            color: #fff;
+            border: 4px solid #007830;
+            border-radius: 10px;
+            cursor: pointer;
+            text-shadow: 2px 2px 0 #007830;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 0 #005820, 0 10px 20px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .celebrate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #005820, 0 15px 30px rgba(0,0,0,0.4);
+            background: linear-gradient(180deg, #00e676 0%, #00c853 100%);
+        }
+
+        .celebrate-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #005820, 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            padding: 12px 18px;
+            background: linear-gradient(180deg, #ff9800 0%, #f57c00 100%);
+            color: #fff;
+            border: 3px solid #e65100;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 0 #bf360c, 0 6px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #bf360c, 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                top: 100vh;
+                transform: rotate(1080deg);
+            }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 50px;
+            border: 4px solid #ffd700;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3), 0 20px 60px rgba(0,0,0,0.5);
+            animation: modal-appear 0.5s ease-out;
+        }
+
+        @keyframes modal-appear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            font-size: 18px;
+            color: #ffd700;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            line-height: 1.8;
+        }
+
+        .modal-content p {
+            font-size: 11px;
+            color: #00d4ff;
+            line-height: 2.2;
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            padding: 15px 30px;
+            background: linear-gradient(180deg, #00c853 0%, #00a844 100%);
+            color: #fff;
+            border: 3px solid #007830;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #005820;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #005820;
+        }
+
+        /* Floating Elements */
+        .floating-coin {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(180deg, #ffd700 0%, #ffb300 100%);
+            border: 3px solid #f57f17;
+            border-radius: 50%;
+            animation: float-coin 3s ease-in-out infinite;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .floating-coin::after {
+            content: '$';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+            color: #f57f17;
+        }
+
+        .coin-1 { top: 20%; left: 5%; animation-delay: 0s; }
+        .coin-2 { top: 60%; right: 5%; animation-delay: 0.5s; }
+        .coin-3 { bottom: 20%; left: 8%; animation-delay: 1s; }
+
+        @keyframes float-coin {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Question Block */
+        .question-block {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(180deg, #ffd700 0%, #ffb300 100%);
+            border: 4px solid #f57f17;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 5px 0 #f57f17, 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .question-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 #f57f17, 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .question-block::after {
+            content: '?';
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 2px 2px 0 #f57f17;
+        }
+
+        .qb-1 { top: 15%; left: 3%; }
+        .qb-2 { top: 45%; right: 3%; }
+        .qb-3 { bottom: 15%; left: 3%; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .title {
+                font-size: 22px;
+            }
+            
+            .luigi-showcase {
+                transform: scale(0.8);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 16px;
+            }
+            
+            .subtitle {
+                font-size: 10px;
+            }
+            
+            .input-section {
+                padding: 25px;
+            }
+            
+            .input-section input {
+                font-size: 12px;
+                padding: 15px 20px;
+            }
+            
+            .celebrate-btn {
+                font-size: 11px;
+                padding: 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating Elements -->
+    <div class="floating-coin coin-1"></div>
+    <div class="floating-coin coin-2"></div>
+    <div class="floating-coin coin-3"></div>
+
+    <!-- Question Blocks -->
+    <div class="question-block qb-1" onclick="hitBlock(this)"></div>
+    <div class="question-block qb-2" onclick="hitBlock(this)"></div>
+    <div class="question-block qb-3" onclick="hitBlock(this)"></div>
+
+    <!-- Music Button -->
+    <button class="music-btn" onclick="toggleMusic()">MUSICA</button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">!FELIZ CUMPLEANOS!</h1>
+            <p class="subtitle">Luigi te desea un dia increible</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Luigi -->
+            <div class="luigi-showcase" id="luigiShowcase">
+                <div class="luigi-glow"></div>
+                <div class="luigi-pixel" id="luigiPixel"></div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <label>!ESCRIBE EL NOMBRE DEL CUMPLIHABIENTE!</label>
+                <input type="text" id="nameInput" placeholder="NOMBRE" maxlength="20">
+                <br>
+                <button class="celebrate-btn" onclick="celebrate()">!CELEBRAR!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">!FELIZ CUMPLEANOS!</h2>
+            <p id="modalMessage">
+                Luigi te desea un dia lleno de aventuras,<br>
+                monedas y mucho amor!<br><br>
+                !Que todos los mundos sean tuyos!
+            </p>
+            <button class="modal-close" onclick="closeModal()">!GRACIAS!</button>
+        </div>
+    </div>
+
+    <script>
+        // Luigi Pixel Art Data - 64x88 grid (each value = color class)
+        const luigiPixels = [
+            // Row 0-7: Hat top
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            // Row 8: Hat brim starts
+            ['p-transparent'.repeat(16), 'p-green'.repeat(32), 'p-transparent'.repeat(16)].flat(),
+            ['p-transparent'.repeat(14), 'p-green'.repeat(36), 'p-transparent'.repeat(14)].flat(),
+            ['p-transparent'.repeat(12), 'p-green'.repeat(40), 'p-transparent'.repeat(12)].flat(),
+            ['p-transparent'.repeat(10), 'p-green-dark'.repeat(4), 'p-green'.repeat(4), 'p-green-darker'.repeat(4), 'p-white'.repeat(4), 'p-green-darker'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-green-dark'.repeat(2), 'p-green'.repeat(2), 'p-green-dark'.repeat(4), 'p-green'.repeat(4), 'p-green-darker'.repeat(2), 'p-white'.repeat(4), 'p-green-darker'.repeat(2), 'p-green'.repeat(4), 'p-green-dark'.repeat(4), 'p-green'.repeat(2), 'p-green-dark'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-green-dark'.repeat(2), 'p-green'.repeat(2), 'p-green-dark'.repeat(4), 'p-green'.repeat(4), 'p-green-darker'.repeat(2), 'p-white'.repeat(4), 'p-green-darker'.repeat(2), 'p-green'.repeat(4), 'p-green-dark'.repeat(4), 'p-green'.repeat(2), 'p-green-dark'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(8), 'p-green-darker'.repeat(48), 'p-transparent'.repeat(8)].flat(),
+            // Row 16-23: Hat bottom / Face top
+            ['p-transparent'.repeat(8), 'p-green-darker'.repeat(4), 'p-skin'.repeat(40), 'p-green-darker'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-green-darker'.repeat(2), 'p-skin'.repeat(44), 'p-green-darker'.repeat(2), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(48), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(8), 'p-black'.repeat(4), 'p-white'.repeat(2), 'p-skin'.repeat(12), 'p-black'.repeat(4), 'p-white'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(8), 'p-black'.repeat(4), 'p-white'.repeat(2), 'p-skin'.repeat(12), 'p-black'.repeat(4), 'p-white'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(4), 'p-black'.repeat(2), 'p-skin'.repeat(16), 'p-black'.repeat(2), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(4), 'p-black'.repeat(2), 'p-skin'.repeat(16), 'p-black'.repeat(2), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(52), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            // Row 24-31: Nose and mustache area
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(12), 'p-skin-darker'.repeat(4), 'p-skin'.repeat(12), 'p-skin-darker'.repeat(4), 'p-skin'.repeat(12), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(6), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(8), 'p-skin-darker'.repeat(4), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(6), 'p-mustache'.repeat(4), 'p-skin'.repeat(4), 'p-mustache'.repeat(8), 'p-skin'.repeat(4), 'p-mustache'.repeat(4), 'p-skin'.repeat(6), 'p-skin-darker'.repeat(4), 'p-skin'.repeat(4), 'p-skin-darker'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache'.repeat(10), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache'.repeat(10), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache'.repeat(10), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache'.repeat(10), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache'.repeat(10), 'p-skin'.repeat(4), 'p-mustache'.repeat(6), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(4), 'p-mustache-dark'.repeat(2), 'p-skin'.repeat(8), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            // Row 32-39: Face bottom / Body start
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(52), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(2), 'p-green-dark'.repeat(40), 'p-green'.repeat(2), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(36), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(2), 'p-green'.repeat(32), 'p-green-dark'.repeat(2), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(2), 'p-green'.repeat(8), 'p-yellow'.repeat(4), 'p-green'.repeat(12), 'p-yellow'.repeat(4), 'p-green'.repeat(8), 'p-green-dark'.repeat(2), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(2), 'p-green'.repeat(8), 'p-yellow'.repeat(4), 'p-green'.repeat(12), 'p-yellow'.repeat(4), 'p-green'.repeat(8), 'p-green-dark'.repeat(2), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(2), 'p-green'.repeat(32), 'p-green-dark'.repeat(2), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            ['p-transparent'.repeat(6), 'p-skin-dark'.repeat(2), 'p-skin'.repeat(4), 'p-green'.repeat(4), 'p-green-dark'.repeat(2), 'p-green'.repeat(32), 'p-green-dark'.repeat(2), 'p-green'.repeat(4), 'p-skin'.repeat(4), 'p-skin-dark'.repeat(2), 'p-transparent'.repeat(6)].flat(),
+            // Row 40-47: Overalls top
+            ['p-transparent'.repeat(8), 'p-green'.repeat(2), 'p-green-dark'.repeat(2), 'p-blue'.repeat(2), 'p-blue-dark'.repeat(44), 'p-blue'.repeat(2), 'p-green-dark'.repeat(2), 'p-green'.repeat(2), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-green'.repeat(2), 'p-green-dark'.repeat(2), 'p-blue'.repeat(2), 'p-blue-dark'.repeat(4), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(4), 'p-blue'.repeat(2), 'p-green-dark'.repeat(2), 'p-green'.repeat(2), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-green'.repeat(2), 'p-green-dark'.repeat(2), 'p-blue'.repeat(2), 'p-blue-dark'.repeat(4), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(4), 'p-blue'.repeat(2), 'p-green-dark'.repeat(2), 'p-green'.repeat(2), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            // Row 48-55: Overalls middle
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            // Row 56-63: Overalls bottom
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-dark'.repeat(2), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            ['p-transparent'.repeat(8), 'p-blue'.repeat(4), 'p-blue-darker'.repeat(2), 'p-blue-dark'.repeat(4), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(32), 'p-gold'.repeat(4), 'p-blue-dark'.repeat(4), 'p-blue-darker'.repeat(2), 'p-blue'.repeat(4), 'p-transparent'.repeat(8)].flat(),
+            // Row 64-71: Legs start
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10), 'p-blue-darker'.repeat(4), 'p-blue-dark'.repeat(2), 'p-blue'.repeat(8), 'p-blue-dark'.repeat(2), 'p-blue-darker'.repeat(4), 'p-transparent'.repeat(10)].flat(),
+            // Row 72-79: Shoes
+            ['p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10), 'p-brown'.repeat(2), 'p-brown-dark'.repeat(6), 'p-brown-darker'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown-darker'.repeat(8), 'p-brown'.repeat(2), 'p-transparent'.repeat(10), 'p-brown-darker'.repeat(8), 'p-brown'.repeat(2), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10)].flat(),
+            ['p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10), 'p-brown-darker'.repeat(10), 'p-transparent'.repeat(10)].flat(),
+            // Row 80-87: Bottom padding
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+            Array(64).fill('p-transparent'),
+        ];
+
+        // Generate Luigi pixel art
+        function generateLuigi() {
+            const container = document.getElementById('luigiPixel');
+            luigiPixels.forEach((row, rowIndex) => {
+                row.forEach((colorClass, colIndex) => {
+                    if (colorClass !== 'p-transparent') {
+                        const pixel = document.createElement('div');
+                        pixel.className = `pixel ${colorClass}`;
+                        pixel.style.gridRow = rowIndex + 1;
+                        pixel.style.gridColumn = colIndex + 1;
+                        container.appendChild(pixel);
+                    }
+                });
+            });
+        }
+
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-bg';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Audio
+        let audioContext;
+        let isPlaying = false;
+        let musicInterval;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playNote(frequency, duration, type = 'square') {
+            if (!audioContext) return;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playMarioTheme() {
+            const notes = [
+                659, 659, 0, 659, 0, 523, 659, 0,
+                784, 0, 0, 0, 392, 0, 0, 0,
+                523, 0, 0, 392, 0, 0, 330, 0,
+                0, 440, 0, 494, 0, 466, 440, 0,
+                392, 659, 784, 880, 0, 698, 784,
+                0, 659, 0, 523, 587, 494, 0, 0
+            ];
+            let noteIndex = 0;
+            function playNextNote() {
+                if (noteIndex < notes.length && isPlaying) {
+                    if (notes[noteIndex] > 0) playNote(notes[noteIndex], 0.1);
+                    noteIndex++;
+                    musicInterval = setTimeout(playNextNote, 150);
+                } else if (isPlaying) {
+                    noteIndex = 0;
+                    playNextNote();
+                }
+            }
+            playNextNote();
+        }
+
+        function toggleMusic() {
+            initAudio();
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playMarioTheme();
+                document.querySelector('.music-btn').textContent = 'PARAR';
+            } else {
+                clearTimeout(musicInterval);
+                document.querySelector('.music-btn').textContent = 'MUSICA';
+            }
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffd700', '#51cf66', '#00d4ff', '#ff9800', '#cc5de8', '#ff4081'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+                    confetti.style.animation = `confetti-fall ${Math.random() * 2 + 2}s linear forwards`;
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 25);
+            }
+        }
+
+        // Hit block
+        function hitBlock(block) {
+            initAudio();
+            playNote(800, 0.1);
+            block.style.transform = 'translateY(-15px) scale(1.1)';
+            setTimeout(() => {
+                block.style.transform = '';
+            }, 200);
+            createConfetti();
+        }
+
+        // Celebrate
+        function celebrate() {
+            const name = document.getElementById('nameInput').value.trim();
+            const luigi = document.getElementById('luigiShowcase');
+            
+            if (name) {
+                initAudio();
+                
+                // Luigi celebration
+                luigi.style.animation = 'luigi-celebrate 0.6s ease-in-out infinite';
+                
+                // Play celebration sound
+                playNote(523, 0.15);
+                setTimeout(() => playNote(659, 0.15), 150);
+                setTimeout(() => playNote(784, 0.15), 300);
+                setTimeout(() => playNote(1047, 0.4), 450);
+                
+                document.getElementById('modalTitle').textContent = `!FELIZ CUMPLEANOS ${name.toUpperCase()}!`;
+                document.getElementById('modalMessage').innerHTML = `
+                    Luigi te desea un dia lleno de aventuras,<br>
+                    monedas y mucho amor!<br><br>
+                    !Que todos los mundos sean tuyos!
+                `;
+                
+                document.getElementById('modal').style.display = 'flex';
+                
+                createConfetti();
+                setTimeout(createConfetti, 800);
+                setTimeout(createConfetti, 1600);
+                
+                setTimeout(() => {
+                    luigi.style.animation = '';
+                }, 3000);
+            } else {
+                alert('!Escribe un nombre para celebrar!');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Add celebration keyframe dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes luigi-celebrate {
+                0%, 100% { transform: scale(1) translateY(0) rotate(0deg); }
+                25% { transform: scale(1.1) translateY(-20px) rotate(-5deg); }
+                50% { transform: scale(1) translateY(0) rotate(0deg); }
+                75% { transform: scale(1.1) translateY(-20px) rotate(5deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Auto confetti on load
+        window.onload = function() {
+            generateLuigi();
+            setTimeout(createConfetti, 500);
+        };
+
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') celebrate();
+        });
+    </script>
+</body>
+</html>

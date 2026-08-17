@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green-bg: #cfe8f7;
+    --green-dark: #2e7d32;
+    --green-mid: #4caf50;
+    --white: #ffffff;
+    --shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: var(--green-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1b3a1b;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+/* ------- Canvas de flores ------- */
+#petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* ------- Sección izquierda (broma) ------- */
+.left-tab {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 0 12px 12px 0;
+    background: #e53935;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.left-tab:hover {
+    background: #b71c1c;
+    transform: translateY(-50%) scale(1.15);
+}
+
+.finger-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.finger-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.finger-emoji {
+    font-size: 12rem;
+    animation: finger-in 0.4s ease both;
+}
+
+.finger-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1b3a1b;
+    animation: finger-in 0.4s ease 0.1s both;
+}
+
+@keyframes finger-in {
+    from { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ------- Pantalla de carga ------- */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.loading-flower {
+    font-size: 72px;
+    animation: spin-flower 1.2s linear infinite;
+}
+
+.loading-content p {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--green-dark);
+    letter-spacing: 1px;
+}
+
+@keyframes spin-flower {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.15); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ------- Cabecera fija (logo siempre visible) ------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    text-align: center;
+    padding: 14px 20px;
+    background: rgba(207, 232, 247, 0.92);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header h1 {
+    font-size: 1.9rem;
+    color: #ff8c00;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.header p {
+    font-size: 0.95rem;
+    color: #3d6b3d;
+    margin-top: 2px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    max-height: 80px;
+    overflow: hidden;
+    transition: margin-top 0.3s ease, opacity 0.3s ease, max-height 0.3s ease;
+}
+
+.header p {
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+}
+
+/* Cabecera reducida al hacer scroll */
+.header.shrink {
+    padding: 8px 20px;
+    background: rgba(207, 232, 247, 0.97);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header.shrink h1 {
+    font-size: 1.3rem;
+}
+
+.header.shrink p {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+}
+
+.header.shrink .nav-buttons {
+    margin-top: 6px;
+    opacity: 0.9;
+    max-height: 60px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--green-dark);
+    padding: 20px 20px 0;
+}
+
+/* ------- Barra de búsqueda ------- */
+.search-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+#search-input {
+    width: min(420px, 90vw);
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    border: 2px solid var(--green-mid);
+    border-radius: 30px;
+    outline: none;
+    background: var(--white);
+    color: #1b3a1b;
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#search-input:focus {
+    border-color: var(--green-dark);
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3);
+}
+
+/* ------- Botones interactivos ------- */
+.btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #e53935;
+    color: var(--white);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.btn:hover {
+    background: #b71c1c;
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(183, 28, 28, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.75);
+    color: #b71c1c;
+    border: 2px solid #e53935;
+}
+
+.btn-ghost:hover {
+    background: var(--white);
+}
+
+/* ------- Tarjetas ------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid rgba(76, 175, 80, 0.4);
+    border-radius: 18px;
+    padding: 22px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    animation: fade-up 0.5s ease both;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--green-dark);
+    box-shadow: 0 10px 24px rgba(46, 125, 50, 0.35);
+}
+
+.card .plant-emoji {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card .plant-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.card .plant-brief {
+    font-size: 0.9rem;
+    color: #4a6b4a;
+    margin-top: 6px;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ------- Vista detalle ------- */
+.detail {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.detail.hidden,
+.grid.hidden,
+.insects.hidden {
+    display: none;
+}
+
+.detail-content {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(76, 175, 80, 0.4);
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+    animation: fade-up 0.5s ease both;
+}
+
+.detail-content h2 {
+    font-size: 2rem;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.detail-content p {
+    line-height: 1.7;
+    color: #2c4a2c;
+}
+
+.detail-content .big-emoji {
+    font-size: 4rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* ------- Pie ------- */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 12px;
+    background: rgba(207, 232, 247, 0.9);
+    color: #3d6b3d;
+    font-size: 0.9rem;
+}
+
+/* ------- Scrollbar ------- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #c8ecc8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--green-mid);
+    border-radius: 5px;
+}

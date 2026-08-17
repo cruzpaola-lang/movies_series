@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Ramen Hanabi</title>
+    <link rel="stylesheet" href="ramen.css">
+</head>
+<body>
+
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-bowl">🍜</div>
+        <p>Cargando...</p>
+    </div>
+
+    <nav>
+        <a class="logo" href="ramen.html">Ramen <span>Hanabi</span></a>
+        <ul>
+            <li><a href="ramen.html">Inicio</a></li>
+            <li><a href="acerca.html">Acerca de</a></li>
+            <li><a href="menu.html" class="active">Menú</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <section>
+            <h2 class="section-title">Menú</h2>
+            <p class="section-sub">— 選んだ料理 —</p>
+
+            <div class="tabs">
+                <button class="tab active" data-cat="todos">Todo</button>
+                <button class="tab" data-cat="ramen">Ramen</button>
+                <button class="tab" data-cat="entradas">Entradas</button>
+                <button class="tab" data-cat="postres">Postres</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Ramen -->
+                <div class="card" data-cat="ramen">
+                    <h3>Tonkotsu Clásico 🍜</h3>
+                    <div class="precio">$12.900</div>
+                    <p>Caldo de cerdo 18 h, fideos finos, chashu, huevo marinado y cebollín.</p>
+                </div>
+                <div class="card" data-cat="ramen">
+                    <h3>Shoyu Hanabi 🔥</h3>
+                    <div class="precio">$13.500</div>
+                    <p>Nuestro bestseller: salsa de soja, alga nori, brotes de bambú y ají togarashi.</p>
+                </div>
+                <div class="card" data-cat="ramen">
+                    <h3>Miso Picante 🌶️</h3>
+                    <div class="precio">$14.200</div>
+                    <p>Pasta de miso fermentada, mantequilla, maíz dulce y un toque picante.</p>
+                </div>
+                <div class="card" data-cat="ramen">
+                    <h3>Veggie Sésamo 🌿</h3>
+                    <div class="precio">$11.800</div>
+                    <p>Caldo de verduras y setas shiitake, tofu y fideos integrales.</p>
+                </div>
+                <!-- Entradas -->
+                <div class="card" data-cat="entradas">
+                    <h3>Gyoza 🥟</h3>
+                    <div class="precio">$7.900</div>
+                    <p>6 empanaditas de cerdo y verduras, doradas a la sartén.</p>
+                </div>
+                <div class="card" data-cat="entradas">
+                    <h3>Edamame 🫛</h3>
+                    <div class="precio">$4.500</div>
+                    <p>Vainas de soja al vapor con sal marina y limón.</p>
+                </div>
+                <div class="card" data-cat="entradas">
+                    <h3>Karaage 🍗</h3>
+                    <div class="precio">$8.900</div>
+                    <p>Pollo frito estilo japonés con mayonesa de yuzu.</p>
+                </div>
+                <!-- Postres -->
+                <div class="card" data-cat="postres">
+                    <h3>Mochi Helado 🍡</h3>
+                    <div class="precio">$5.500</div>
+                    <p>Bolas de helado envueltas en arroz glutinoso (matcha, mango, fresa).</p>
+                </div>
+                <div class="card" data-cat="postres">
+                    <h3>Dorayaki 🥞</h3>
+                    <div class="precio">$6.200</div>
+                    <p>Panqueque japonés relleno de pasta de frijol rojo dulce.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ramen Hanabi &copy; 2026 · Hecho con <span>♥</span> y mucho caldo · <span>旨い</span></p>
+    </footer>
+
+    <script src="ramen.js"></script>
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const cat = tab.dataset.cat;
+                cards.forEach(card => {
+                    card.hidden = cat !== 'todos' && card.dataset.cat !== cat;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

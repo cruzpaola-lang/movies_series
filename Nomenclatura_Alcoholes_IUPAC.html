@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nomenclatura IUPAC - Alcoholes, Fenoles y Eteres</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Calibri,sans-serif;color:#333;background:#f0f4f8}
+.hero{background:linear-gradient(135deg,#1a5276,#2e86c1);color:#fff;text-align:center;padding:40px 20px}
+.hero h1{font-size:32px}.hero p{font-size:16px;opacity:.8;margin-top:6px}
+.sec{max-width:1100px;margin:24px auto;background:#fff;border-radius:10px;box-shadow:0 3px 15px rgba(0,0,0,.07);overflow:hidden}
+.sh{padding:14px 20px;font-size:20px;font-weight:700;color:#1a5276;border-bottom:3px solid #2e86c1;display:flex;align-items:center;gap:8px}
+.sh .n{background:#2e86c1;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sbh{padding:8px 20px;font-size:15px;font-weight:600;color:#2e86c1;background:#eaf2f8}
+.tip{margin:10px 20px;padding:10px 14px;border-radius:6px;font-size:13px}
+.ty{background:#fef9e7;border-left:4px solid #f39c12}.tg{background:#eafaf1;border-left:4px solid #27ae60}.tr{background:#fdedec;border-left:4px solid #e74c3c}
+table{width:100%;border-collapse:collapse}
+th{background:#1a5276;color:#fff;padding:8px 12px;text-align:left;font-size:12px}
+td{padding:7px 12px;font-size:12px;border-bottom:1px solid #e8e8e0;cursor:pointer;transition:background .15s}
+tr:hover td{background:#eaf2f8}
+td.nm{font-weight:700;color:#1a5276}
+td .ch{font-size:9px;color:#aaa;display:block;margin-top:1px}
+.fb{margin:10px 20px;padding:12px;background:#f4f6f7;border:1px solid #ddd;border-radius:6px;font-family:monospace;font-size:13px}
+.pb{margin:10px 20px;padding:14px;background:linear-gradient(135deg,#ebf5fb,#d6eaf8);border:2px solid #3498db;border-radius:8px;font-size:15px;text-align:center}
+.mo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:1000;justify-content:center;align-items:center;backdrop-filter:blur(2px)}
+.mo.on{display:flex}
+.md{background:#fff;border-radius:14px;width:520px;max-width:94vw;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:mIn .2s ease;overflow:hidden}
+@keyframes mIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.md-h{padding:16px 20px;border-bottom:1px solid #eee;position:relative}
+.md-h h2{font-size:18px;color:#1a5276;margin-bottom:2px}
+.md-h p{font-size:13px;color:#666}
+.md-x{position:absolute;top:12px;right:14px;background:none;border:none;font-size:24px;cursor:pointer;color:#999}
+.md-x:hover{color:#333}
+.md-c{padding:16px;background:#fafbfc;display:flex;justify-content:center;align-items:center;border-bottom:1px solid #eee;min-height:240px}
+.md-c img{max-width:100%;height:auto;border-radius:8px;background:#fff}
+.md-c .loader{color:#aaa;font-size:13px}
+.md-i{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic{background:#f4f6f7;border-radius:6px;padding:8px 12px}
+.ic .l{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.4px}
+.ic .v{font-size:13px;font-weight:700;color:#1a5276;margin-top:1px}
+.md-f{padding:12px 20px;background:#eaf2f8;text-align:center}
+.md-f span{font-size:15px;font-weight:700;color:#1a5276}
+</style>
+</head>
+<body>
+
+<div class="mo" id="ov">
+  <div class="md">
+    <button class="md-x" id="mx">&times;</button>
+    <div class="md-h"><h2 id="mt"></h2><p id="ms"></p></div>
+    <div class="md-c" id="mc"><span class="loader">Cargando estructura...</span></div>
+    <div class="md-i">
+      <div class="ic"><div class="l">Formula</div><div class="v" id="mf"></div></div>
+      <div class="ic"><div class="l">Estructura</div><div class="v" id="me"></div></div>
+      <div class="ic"><div class="l">Tipo</div><div class="v" id="mti"></div></div>
+      <div class="ic"><div class="l">SMILES</div><div class="v" id="msm" style="font-size:11px;font-family:monospace"></div></div>
+    </div>
+    <div class="md-f"><span id="mfn"></span></div>
+  </div>
+</div>
+
+<div class="hero">
+<h1>NOMENCLATURA IUPAC - ALCOHOLES, FENOLES Y ETERES</h1>
+<p>Guia Completa con Estructuras Interactivas</p>
+<p style="font-size:13px;opacity:.55;margin-top:4px">Haz clic en cualquier nombre para ver la estructura quimica completa</p>
+</div>
+
+<div class="sec" style="margin-top:24px">
+<div class="sh"><div class="n">R</div>Reglas Generales</div>
+<div class="tip ty"><b>1:</b> Cadena principal con -OH y mas larga posible.</div>
+<div class="tip ty"><b>2:</b> Numerar para que -OH tenga el menor numero.</div>
+<div class="tip ty"><b>3:</b> Terminacion -o del alcano se cambia por <b>-ol</b>.</div>
+<div class="pb">Prioridad: <span style="color:#e74c3c">-OH</span> &gt; <span style="color:#f39c12">Doble/Triple</span> &gt; <span style="color:#27ae60">Sustituyentes</span></div>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">1</div>Monoalcoholes - Lineales</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>CH3OH</td><td>CH3-OH</td><td class="nm" data-s="CO" data-f="CH4O" data-e="CH3-OH" data-t="Monoalcohol" data-n="Metanol">Metanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C2H5OH</td><td>CH3-CH2-OH</td><td class="nm" data-s="CCO" data-f="C2H6O" data-e="CH3-CH2-OH" data-t="Monoalcohol" data-n="Etanol">Etanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H7OH</td><td>CH3-CH2-CH2-OH</td><td class="nm" data-s="CCCO" data-f="C3H8O" data-e="CH3-CH2-CH2-OH" data-t="Monoalcohol" data-n="Propan-1-ol">Propan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H7OH</td><td>CH3-CH(OH)-CH3</td><td class="nm" data-s="CC(O)C" data-f="C3H8O" data-e="CH3-CH(OH)-CH3" data-t="Monoalcohol" data-n="Propan-2-ol">Propan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H9OH</td><td>CH3-CH2-CH2-CH2-OH</td><td class="nm" data-s="CCCCO" data-f="C4H10O" data-e="CH3-(CH2)3-OH" data-t="Monoalcohol" data-n="Butan-1-ol">Butan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H9OH</td><td>CH3-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CC" data-f="C4H10O" data-e="CH3-CH2-CH(OH)-CH3" data-t="Monoalcohol" data-n="Butan-2-ol">Butan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H9OH</td><td>(CH3)2CH-CH2-OH</td><td class="nm" data-s="CC(C)CO" data-f="C4H10O" data-e="(CH3)2CH-CH2-OH" data-t="Ramificado" data-n="2-Metilpropan-1-ol">2-Metilpropan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H9OH</td><td>(CH3)3C-OH</td><td class="nm" data-s="CC(C)(C)O" data-f="C4H10O" data-e="(CH3)3C-OH" data-t="Terciario" data-n="2-Metilpropan-2-ol">2-Metilpropan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H11OH</td><td>CH3-(CH2)3-CH2-OH</td><td class="nm" data-s="CCCCCO" data-f="C5H12O" data-e="CH3-(CH2)4-OH" data-t="Monoalcohol" data-n="Pentan-1-ol">Pentan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H11OH</td><td>CH3-CH2-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CCC" data-f="C5H12O" data-e="CH3-CH2-CH2-CH(OH)-CH3" data-t="Monoalcohol" data-n="Pentan-2-ol">Pentan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H11OH</td><td>CH3-CH2-CH(OH)-CH2-CH3</td><td class="nm" data-s="CCC(O)CC" data-f="C5H12O" data-e="CH3-CH2-CH(OH)-CH2-CH3" data-t="Monoalcohol" data-n="Pentan-3-ol">Pentan-3-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">1b</div>Monoalcoholes - Ramificadas</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C5H11OH</td><td>(CH3)2CH-CH2-CH2-OH</td><td class="nm" data-s="CC(C)CCO" data-f="C5H12O" data-e="(CH3)2CH-(CH2)2-OH" data-t="Isoalcohol" data-n="3-Metilbutan-1-ol">3-Metilbutan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H11OH</td><td>(CH3)2CH-CH(OH)-CH3</td><td class="nm" data-s="CC(O)C(C)C" data-f="C5H12O" data-e="(CH3)2CH-CH(OH)-CH3" data-t="Iso sec" data-n="3-Metilbutan-2-ol">3-Metilbutan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H11OH</td><td>(CH3)3C-CH2-OH</td><td class="nm" data-s="CC(C)(C)CO" data-f="C5H12O" data-e="(CH3)3C-CH2-OH" data-t="Neoalcohol" data-n="2,2-Dimetilpropan-1-ol">2,2-Dimetilpropan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H13OH</td><td>CH3-CH2-CH(CH3)-CH2-CH2-OH</td><td class="nm" data-s="CCC(C)CCO" data-f="C6H14O" data-e="CH3-CH2-CH(CH3)-(CH2)2-OH" data-t="Ramificado" data-n="3-Metilpentan-1-ol">3-Metilpentan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H13OH</td><td>(CH3)2CH-(CH2)3-OH</td><td class="nm" data-s="CC(C)CCCO" data-f="C6H14O" data-e="(CH3)2CH-(CH2)3-OH" data-t="Isoalcohol" data-n="4-Metilpentan-1-ol">4-Metilpentan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H13OH</td><td>CH3-CH2-C(OH)(CH3)-CH2-CH3</td><td class="nm" data-s="CCC(O)(C)CC" data-f="C6H14O" data-e="CH3-CH2-C(OH)(CH3)-CH2-CH3" data-t="Terciario" data-n="3-Metilpentan-3-ol">3-Metilpentan-3-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H13OH</td><td>CH3-CH(OH)-CH2-CH(CH3)-CH3</td><td class="nm" data-s="CC(O)CCC(C)C" data-f="C6H14O" data-e="CH3-CH(OH)-CH2-CH(CH3)-CH3" data-t="Ramificado" data-n="4-Metilpentan-2-ol">4-Metilpentan-2-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="tip tr"><b>IMPORTANTE:</b> El -OH <b>siempre tiene prioridad</b> sobre sustituyentes alquilo.</div>
+</div>
+<div class="sec">
+<div class="sh"><div class="n">2</div>Alcoholes con Dobles Enlaces (Alcenoles)</div>
+<div class="tip tg">Terminacion: <b>-en-ol</b>. El -OH tiene prioridad sobre el doble enlace.</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H5OH</td><td>CH2=CH-CH2-OH</td><td class="nm" data-s="C=CCO" data-f="C3H6O" data-e="CH2=CH-CH2-OH" data-t="Alcenol" data-n="Prop-2-en-1-ol">Prop-2-en-1-ol (alil)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H5OH</td><td>CH2=C(OH)-CH3</td><td class="nm" data-s="CC(O)=C" data-f="C3H6O" data-e="CH2=C(OH)-CH3" data-t="Enolico" data-n="Prop-1-en-2-ol">Prop-1-en-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H7OH</td><td>CH2=CH-CH2-CH2-OH</td><td class="nm" data-s="C=CCCO" data-f="C4H8O" data-e="CH2=CH-(CH2)2-OH" data-t="Alcenol" data-n="But-3-en-1-ol">But-3-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H7OH</td><td>CH3-CH=CH-CH2-OH</td><td class="nm" data-s="CC=CCO" data-f="C4H8O" data-e="CH3-CH=CH-CH2-OH" data-t="Alcenol" data-n="But-2-en-1-ol">But-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H7OH</td><td>CH2=C(CH3)-CH2-OH</td><td class="nm" data-s="CC(=C)CO" data-f="C4H8O" data-e="CH2=C(CH3)-CH2-OH" data-t="Alcenol ram" data-n="2-Metilprop-2-en-1-ol">2-Metilprop-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H9OH</td><td>CH2=CH-(CH2)3-OH</td><td class="nm" data-s="C=CCCCO" data-f="C5H10O" data-e="CH2=CH-(CH2)3-OH" data-t="Alcenol" data-n="Pent-4-en-1-ol">Pent-4-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H9OH</td><td>CH2=CH-CH(OH)-CH2-CH3</td><td class="nm" data-s="C=CC(O)CC" data-f="C5H10O" data-e="CH2=CH-CH(OH)-CH2-CH3" data-t="Alcenol" data-n="Pent-1-en-3-ol">Pent-1-en-3-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Alcoholes con triples enlaces (Alquinoles)</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H3OH</td><td>HC&#8801;C-CH2-OH</td><td class="nm" data-s="C#CCO" data-f="C3H4O" data-e="HC&#8801;C-CH2-OH" data-t="Alquinol" data-n="Prop-2-in-1-ol">Prop-2-in-1-ol (propargil)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H5OH</td><td>HC&#8801;C-CH2-CH2-OH</td><td class="nm" data-s="C#CCCO" data-f="C4H6O" data-e="HC&#8801;C-(CH2)2-OH" data-t="Alquinol" data-n="But-3-in-1-ol">But-3-in-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H5OH</td><td>CH3-C&#8801;C-CH2-OH</td><td class="nm" data-s="CC#CCO" data-f="C4H6O" data-e="CH3-C&#8801;C-CH2-OH" data-t="Alquinol" data-n="But-2-in-1-ol">But-2-in-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H7OH</td><td>HC&#8801;C-(CH2)3-OH</td><td class="nm" data-s="C#CCCCO" data-f="C5H8O" data-e="HC&#8801;C-(CH2)3-OH" data-t="Alquinol" data-n="Pent-4-in-1-ol">Pent-4-in-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H7OH</td><td>HC&#8801;C-CH(OH)-CH2-CH3</td><td class="nm" data-s="C#CC(O)CC" data-f="C5H8O" data-e="HC&#8801;C-CH(OH)-CH2-CH3" data-t="Alquinol" data-n="Pent-1-in-3-ol">Pent-1-in-3-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">3</div>Polialcoholes</div>
+<div class="tip tg">Sufijos: <b>-diol</b> (2), <b>-triol</b> (3), <b>-tetraol</b> (4). Se conserva la "-o": etan<b>o</b>-diol</div>
+<div class="sbh">Dioles</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C2H6O2</td><td>HO-CH2-CH2-OH</td><td class="nm" data-s="OCCO" data-f="C2H6O2" data-e="HO-CH2-CH2-OH" data-t="Diol" data-n="Etano-1,2-diol">Etano-1,2-diol (etilenglicol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H8O2</td><td>HO-CH2-CH2-CH2-OH</td><td class="nm" data-s="OCCCO" data-f="C3H8O2" data-e="HO-(CH2)3-OH" data-t="Diol" data-n="Propano-1,3-diol">Propano-1,3-diol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H8O2</td><td>HO-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CO" data-f="C3H8O2" data-e="HO-CH2-CH(OH)-CH3" data-t="Diol" data-n="Propano-1,2-diol">Propano-1,2-diol (propilenglicol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H10O2</td><td>HO-(CH2)4-OH</td><td class="nm" data-s="OCCCCO" data-f="C4H10O2" data-e="HO-(CH2)4-OH" data-t="Diol" data-n="Butano-1,4-diol">Butano-1,4-diol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H12O2</td><td>HO-(CH2)5-OH</td><td class="nm" data-s="OCCCCCO" data-f="C5H12O2" data-e="HO-(CH2)5-OH" data-t="Diol" data-n="Pentano-1,5-diol">Pentano-1,5-diol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Trioles</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H8O3</td><td>HO-CH2-CH(OH)-CH2-OH</td><td class="nm" data-s="OCC(O)CO" data-f="C3H8O3" data-e="HO-CH2-CH(OH)-CH2-OH" data-t="Triol" data-n="Propano-1,2,3-triol">Propano-1,2,3-triol (glicerina)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H10O4</td><td>HO-CH2-(CHOH)2-CH2-OH</td><td class="nm" data-s="OC[C@H](O)[C@@H](O)CO" data-f="C4H10O4" data-e="HO-CH2-(CHOH)2-CH2-OH" data-t="Tetraol" data-n="Butano-1,2,3,4-tetraol">Butano-1,2,3,4-tetraol (eritritol)<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+<div class="sec">
+<div class="sh"><div class="n">4</div>Alcoholes con Otros Grupos Funcionales</div>
+<div class="sbh">Con halogenos</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H7ClO</td><td>Cl-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CCl" data-f="C3H7ClO" data-e="Cl-CH2-CH(OH)-CH3" data-t="Haloalcohol" data-n="3-Cloropropan-2-ol">3-Cloropropan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H7ClO</td><td>Cl-CH2-CH2-CH2-OH</td><td class="nm" data-s="ClCCCO" data-f="C3H7ClO" data-e="Cl-(CH2)3-OH" data-t="Haloalcohol" data-n="3-Cloropropan-1-ol">3-Cloropropan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H9BrO</td><td>CH3-CH(Br)-CH(OH)-CH3</td><td class="nm" data-s="CC(O)C(Br)C" data-f="C4H9BrO" data-e="CH3-CH(Br)-CH(OH)-CH3" data-t="Haloalcohol" data-n="3-Bromobutan-2-ol">3-Bromobutan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C2H4Cl2O</td><td>Cl-CH2-CH(OH)-Cl</td><td class="nm" data-s="OC(Cl)CCl" data-f="C2H4Cl2O" data-e="Cl-CH2-CH(OH)-Cl" data-t="Dihalo" data-n="2,2-Dicloroetanol">2,2-Dicloroetanol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Con doble enlace y halogeno</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H5ClO</td><td>Cl-CH=CH-CH2-OH</td><td class="nm" data-s="ClC=CCO" data-f="C3H5ClO" data-e="Cl-CH=CH-CH2-OH" data-t="Haloalcenol" data-n="3-Cloroprop-2-en-1-ol">3-Cloroprop-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H5BrO</td><td>CH2=C(Br)-CH2-OH</td><td class="nm" data-s="OCC(Br)=C" data-f="C3H5BrO" data-e="CH2=C(Br)-CH2-OH" data-t="Haloalcenol" data-n="2-Bromoprop-2-en-1-ol">2-Bromoprop-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Con grupo amino</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C2H7NO</td><td>NH2-CH2-CH2-OH</td><td class="nm" data-s="NCCO" data-f="C2H7NO" data-e="NH2-CH2-CH2-OH" data-t="Aminoalcohol" data-n="2-Aminoetanol">2-Aminoetanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H9NO</td><td>NH2-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CN" data-f="C3H9NO" data-e="NH2-CH2-CH(OH)-CH3" data-t="Aminoalcohol" data-n="1-Aminopropan-2-ol">1-Aminopropan-2-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Con grupo nitro</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C2H5NO3</td><td>NO2-CH2-CH2-OH</td><td class="nm" data-s="[O-][N+](=O)CCO" data-f="C2H5NO3" data-e="NO2-CH2-CH2-OH" data-t="Nitroalcohol" data-n="2-Nitroetanol">2-Nitroetanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C3H7NO3</td><td>NO2-CH2-CH2-CH2-OH</td><td class="nm" data-s="[O-][N+](=O)CCCO" data-f="C3H7NO3" data-e="NO2-(CH2)3-OH" data-t="Nitroalcohol" data-n="3-Nitropropan-1-ol">3-Nitropropan-1-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">5</div>Alcoholes con Grupo ISO</div>
+<div class="tip tg">El "iso" = metilo ramificado. IUPAC: <b>metil + cadena lineal</b></div>
+<div class="sbh">Isoalcoholes comunes</div>
+<table>
+<tr><th>Comun</th><th>Formula</th><th>Nombre IUPAC</th></tr>
+<tr><td>Isopropanol</td><td>C3H8O</td><td class="nm" data-s="CC(O)C" data-f="C3H8O" data-e="(CH3)2CH-OH" data-t="Isoalcohol" data-n="Propan-2-ol">Propan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Isobutanol</td><td>C4H10O</td><td class="nm" data-s="CC(C)CO" data-f="C4H10O" data-e="(CH3)2CH-CH2-OH" data-t="Isoalcohol" data-n="2-Metilpropan-1-ol">2-Metilpropan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Isopentanol</td><td>C5H12O</td><td class="nm" data-s="CC(C)CCO" data-f="C5H12O" data-e="(CH3)2CH-(CH2)2-OH" data-t="Isoalcohol" data-n="3-Metilbutan-1-ol">3-Metilbutan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Isohexanol</td><td>C6H14O</td><td class="nm" data-s="CC(C)CCCO" data-f="C6H14O" data-e="(CH3)2CH-(CH2)3-OH" data-t="Isoalcohol" data-n="4-Metilpentan-1-ol">4-Metilpentan-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Isoheptanol</td><td>C7H16O</td><td class="nm" data-s="CC(C)CCCCO" data-f="C7H16O" data-e="(CH3)2CH-(CH2)4-OH" data-t="Isoalcohol" data-n="5-Metilhexan-1-ol">5-Metilhexan-1-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Isoalcoholes con -OH en diferente posicion</div>
+<table>
+<tr><th>Formula</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>C5H12O</td><td>(CH3)2CH-CH(OH)-CH3</td><td class="nm" data-s="CC(O)C(C)C" data-f="C5H12O" data-e="(CH3)2CH-CH(OH)-CH3" data-t="Iso sec" data-n="3-Metilbutan-2-ol">3-Metilbutan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H12O</td><td>CH3-CH2-C(OH)(CH3)2</td><td class="nm" data-s="CCC(C)(O)C" data-f="C5H12O" data-e="CH3-CH2-C(OH)(CH3)2" data-t="Iso tert" data-n="2-Metilbutan-2-ol">2-Metilbutan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H14O</td><td>(CH3)2CH-CH2-CH(OH)-CH3</td><td class="nm" data-s="CC(O)CCC(C)C" data-f="C6H14O" data-e="(CH3)2CH-CH2-CH(OH)-CH3" data-t="Iso sec" data-n="4-Metilpentan-2-ol">4-Metilpentan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H14O</td><td>(CH3)2CH-CH(OH)-CH2-CH3</td><td class="nm" data-s="CCC(O)C(C)C" data-f="C6H14O" data-e="(CH3)2CH-CH(OH)-CH2-CH3" data-t="Iso sec" data-n="2-Metilpentan-3-ol">2-Metilpentan-3-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="tip tr"><b>ISO vs SEC vs TERT:</b> <b>Iso</b>= (CH3)2CH- | <b>Sec</b>= OH en C secundario | <b>Tert</b>= OH en C terciario</div>
+</div>
+<div class="sec">
+<div class="sh"><div class="n">6</div>Cicloalcoholes</div>
+<div class="tip tg">Prefijo <b>"ciclo"</b> + alcano + <b>-ol</b>. El C con -OH es <b>siempre C1</b>.</div>
+<div class="sbh">Cicloalcoholes simples</div>
+<table>
+<tr><th>Formula</th><th>Anillo</th><th>Nombre IUPAC</th></tr>
+<tr><td>C3H5OH</td><td>Ciclopropano</td><td class="nm" data-s="C1CC1O" data-f="C3H6O" data-e="Ciclopropanol" data-t="Cicloalcohol" data-n="Ciclopropanol">Ciclopropanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C4H7OH</td><td>Ciclobutano</td><td class="nm" data-s="C1CCC1O" data-f="C4H8O" data-e="Ciclobutanol" data-t="Cicloalcohol" data-n="Ciclobutanol">Ciclobutanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C5H9OH</td><td>Ciclopentano</td><td class="nm" data-s="C1CCC(O)C1" data-f="C5H10O" data-e="Ciclopentanol" data-t="Cicloalcohol" data-n="Ciclopentanol">Ciclopentanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C6H11OH</td><td>Ciclohexano</td><td class="nm" data-s="C1CCC(CC1)O" data-f="C6H12O" data-e="Ciclohexanol" data-t="Cicloalcohol" data-n="Ciclohexanol">Ciclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C7H13OH</td><td>Cicloheptano</td><td class="nm" data-s="C1CCCCCC1O" data-f="C7H14O" data-e="Cicloheptanol" data-t="Cicloalcohol" data-n="Cicloheptanol">Cicloheptanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>C8H15OH</td><td>Ciclooctano</td><td class="nm" data-s="C1CCCCCC(O)C1" data-f="C8H16O" data-e="Ciclooctanol" data-t="Cicloalcohol" data-n="Ciclooctanol">Ciclooctanol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Cicloalcoholes con sustituyentes</div>
+<table>
+<tr><th>Compuesto</th><th>Nombre IUPAC</th></tr>
+<tr><td>Ciclohexanol + CH3 en C3</td><td class="nm" data-s="CC1CCC(O)CC1" data-f="C7H14O" data-e="3-Metilciclohexanol" data-t="Ciclo sust" data-n="3-Metilciclohexanol">3-Metilciclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohexanol + CH3 en C4</td><td class="nm" data-s="CC1CCC(O)CC1" data-f="C7H14O" data-e="4-Metilciclohexanol" data-t="Ciclo sust" data-n="4-Metilciclohexanol">4-Metilciclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclopentanol + 2xCH3</td><td class="nm" data-s="CC1CC(O)C(C)C1" data-f="C7H14O" data-e="2,4-Dimetilciclopentanol" data-t="Ciclo di sust" data-n="2,4-Dimetilciclopentanol">2,4-Dimetilciclopentanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohexanol + Cl en C4</td><td class="nm" data-s="ClC1CCC(O)CC1" data-f="C6H11ClO" data-e="4-Clorociclohexanol" data-t="Halociclo" data-n="4-Clorociclohexanol">4-Clorociclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohexanol + Br en C3</td><td class="nm" data-s="BrC1CCC(O)CC1" data-f="C6H11BrO" data-e="3-Bromociclohexanol" data-t="Halociclo" data-n="3-Bromociclohexanol">3-Bromociclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclopentano-1,3-diol</td><td class="nm" data-s="OC1CCC(O)C1" data-f="C5H10O2" data-e="Ciclopentano-1,3-diol" data-t="Ciclodiol" data-n="Ciclopentano-1,3-diol">Ciclopentano-1,3-diol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohexano-1,2-diol</td><td class="nm" data-s="OC1CCCCC1O" data-f="C6H12O2" data-e="Ciclohexano-1,2-diol" data-t="Ciclodiol" data-n="Ciclohexano-1,2-diol">Ciclohexano-1,2-diol<span class="ch">clic para ver</span></td></tr>
+<tr><td>1-Metilciclohexanol</td><td class="nm" data-s="CC1(O)CCCCC1" data-f="C7H14O" data-e="1-Metilciclohexanol" data-t="Ciclo tert" data-n="1-Metilciclohexanol">1-Metilciclohexanol<span class="ch">clic para ver</span></td></tr>
+<tr><td>4-Metilciclopentano-1,2-diol</td><td class="nm" data-s="CC1CC(O)C(O)C1" data-f="C6H12O2" data-e="4-Metilciclopentano-1,2-diol" data-t="Ciclodiol" data-n="4-Metilciclopentano-1,2-diol">4-Metilciclopentano-1,2-diol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Cicloalcenoles</div>
+<table>
+<tr><th>Compuesto</th><th>Nombre IUPAC</th></tr>
+<tr><td>Ciclohexeno + OH</td><td class="nm" data-s="C1C=CCC(O)C1" data-f="C6H10O" data-e="Ciclohex-2-en-1-ol" data-t="Cicloalcenol" data-n="Ciclohex-2-en-1-ol">Ciclohex-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclopenteno + OH</td><td class="nm" data-s="C1C=CC(O)C1" data-f="C5H8O" data-e="Ciclopent-2-en-1-ol" data-t="Cicloalcenol" data-n="Ciclopent-2-en-1-ol">Ciclopent-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohepteno + OH</td><td class="nm" data-s="C1C=CCCCCC1O" data-f="C7H12O" data-e="Ciclohept-2-en-1-ol" data-t="Cicloalcenol" data-n="Ciclohept-2-en-1-ol">Ciclohept-2-en-1-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Ciclohexa-2,5-dien-1-ol</td><td class="nm" data-s="C1C=CCC(O)C=C1" data-f="C6H8O" data-e="Ciclohexa-2,5-dien-1-ol" data-t="Ciclodienol" data-n="Ciclohexa-2,5-dien-1-ol">Ciclohexa-2,5-dien-1-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="sbh">Biciclicos y policiclicos</div>
+<table>
+<tr><th>Compuesto</th><th>Nombre IUPAC</th></tr>
+<tr><td>Norbornanol</td><td class="nm" data-s="C1CC2CC1CC2O" data-f="C7H12O" data-e="Bicicclo[2.2.1]heptan-2-ol" data-t="Biciclo" data-n="Bicicclo[2.2.1]heptan-2-ol">Bicicclo[2.2.1]heptan-2-ol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Adamantanol</td><td class="nm" data-s="C1C2CC3CC1CC(C2)C3O" data-f="C10H16O" data-e="Triciclo[3.3.1.13,7]decan-1-ol" data-t="Triciclo" data-n="Triciclo[3.3.1.13,7]decan-1-ol">Triciclo[3.3.1.13,7]decan-1-ol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">7</div>Resumen</div>
+<div class="fb">CnH2n+1OH -> Alcan-x-ol</div>
+<table>
+<tr><th>Sufijo</th><th>Grupo</th><th>Ejemplo</th></tr>
+<tr><td>-ol</td><td>1 -OH</td><td>Ethan<b>ol</b></td></tr>
+<tr><td>-diol</td><td>2 -OH</td><td>Ethan<b>o</b>-1,2-<b>diol</b></td></tr>
+<tr><td>-triol</td><td>3 -OH</td><td>Propan<b>o</b>-1,2,3-<b>triol</b></td></tr>
+<tr><td>-tetraol</td><td>4 -OH</td><td>Butan<b>o</b>-1,2,3,4-<b>tetraol</b></td></tr>
+<tr><td>-en-ol</td><td>-OH + doble</td><td>Prop-2-<b>en</b>-1-<b>ol</b></td></tr>
+<tr><td>-in-ol</td><td>-OH + triple</td><td>Prop-2-<b>in</b>-1-<b>ol</b></td></tr>
+</table>
+<div class="pb">Prioridad: 1.<span style="color:#e74c3c">-OH</span> 2.<span style="color:#f39c12">Doble/Triple</span> 3.<span style="color:#27ae60">Sustituyentes</span></div>
+<div class="tip ty"><b>ISO:</b> Metil ramificado + cadena. <b>CICLOS:</b> C con -OH = C1 siempre.</div>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">8</div>Fenoles - Conceptos Basicos</div>
+<div class="tip tg"><b>Fenol:</b> Grupo -OH unido <b>directamente</b> a un anillo de benceno (aromatico). En SMILES los carbonos aromaticos son <b>minuscula (c)</b>.</div>
+<div class="tip ty"><b>Diferencia clave:</b> Alcoholes = -OH en carbono alifatico | Fenoles = -OH en anillo aromatico</div>
+<div class="pb">SMILES aromaticos usan <b>c</b> (minuscula) en vez de <b>C</b> (mayuscula)</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>c1ccccc1O</td><td>C6H5-OH</td><td class="nm" data-s="c1ccccc1O" data-f="C6H6O" data-e="C6H5-OH" data-t="Fenol" data-n="Fenol (Benzenol)">Fenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Cc1ccccc1O</td><td>CH3-C6H4-OH</td><td class="nm" data-s="Cc1ccccc1O" data-f="C7H8O" data-e="CH3-C6H4-OH" data-t="Fenol sust" data-n="2-Metilfenol (o-cresol)">2-Metilfenol (o-cresol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Cc1cccc(O)c1</td><td>CH3-C6H4-OH</td><td class="nm" data-s="Cc1cccc(O)c1" data-f="C7H8O" data-e="CH3-C6H4-OH" data-t="Fenol sust" data-n="3-Metilfenol (m-cresol)">3-Metilfenol (m-cresol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Cc1ccc(O)cc1</td><td>CH3-C6H4-OH</td><td class="nm" data-s="Cc1ccc(O)cc1" data-f="C7H8O" data-e="CH3-C6H4-OH" data-t="Fenol sust" data-n="4-Metilfenol (p-cresol)">4-Metilfenol (p-cresol)<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="tip ty"><b>Regla:</b> El carbono con -OH es <b>C1</b>. Se numera el anillo para dar menores numeros a los sustituyentes.</div>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">9</div>Fenoles con Halogenos y Amino</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>Clc1ccccc1O</td><td>Cl-C6H4-OH</td><td class="nm" data-s="Clc1ccccc1O" data-f="C6H5ClO" data-e="Cl-C6H4-OH" data-t="Halofenol" data-n="2-Clorofenol">2-Clorofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Clc1cccc(O)c1</td><td>Cl-C6H4-OH</td><td class="nm" data-s="Clc1cccc(O)c1" data-f="C6H5ClO" data-e="Cl-C6H4-OH" data-t="Halofenol" data-n="3-Clorofenol">3-Clorofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc(Cl)cc1</td><td>Cl-C6H4-OH</td><td class="nm" data-s="Oc1ccc(Cl)cc1" data-f="C6H5ClO" data-e="Cl-C6H4-OH" data-t="Halofenol" data-n="4-Clorofenol">4-Clorofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Brc1ccccc1O</td><td>Br-C6H4-OH</td><td class="nm" data-s="Brc1ccccc1O" data-f="C6H5BrO" data-e="Br-C6H4-OH" data-t="Halofenol" data-n="2-Bromofenol">2-Bromofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc(Br)cc1</td><td>Br-C6H4-OH</td><td class="nm" data-s="Oc1ccc(Br)cc1" data-f="C6H5BrO" data-e="Br-C6H4-OH" data-t="Halofenol" data-n="4-Bromofenol">4-Bromofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Nc1ccccc1O</td><td>NH2-C6H4-OH</td><td class="nm" data-s="Nc1ccccc1O" data-f="C6H7NO" data-e="NH2-C6H4-OH" data-t="Aminofenol" data-n="2-Aminofenol">2-Aminofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Nc1ccc(O)cc1</td><td>NH2-C6H4-OH</td><td class="nm" data-s="Nc1ccc(O)cc1" data-f="C6H7NO" data-e="NH2-C6H4-OH" data-t="Aminofenol" data-n="4-Aminofenol">4-Aminofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc(N)cc1</td><td>NH2-C6H4-OH</td><td class="nm" data-s="Oc1ccc(N)cc1" data-f="C6H7NO" data-e="NH2-C6H4-OH" data-t="Aminofenol" data-n="4-Aminofenol">4-Aminofenol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">10</div>Fenoles con Multiples Sustituyentes</div>
+<table>
+<tr><th>SMILES</th><th>Sustituyentes</th><th>Nombre IUPAC</th></tr>
+<tr><td>Oc1ccc(Cl)cc1Cl</td><td>2x Cl + OH</td><td class="nm" data-s="Oc1ccc(Cl)cc1Cl" data-f="C6H4Cl2O" data-e="2,4-Diclorofenol" data-t="Dihalofenol" data-n="2,4-Diclorofenol">2,4-Diclorofenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Cc1cc(Cl)ccc1O</td><td>CH3 + Cl + OH</td><td class="nm" data-s="Cc1cc(Cl)ccc1O" data-f="C7H7ClO" data-e="4-Cloro-3-metilfenol" data-t="Haloalquifenol" data-n="4-Cloro-3-metilfenol">4-Cloro-3-metilfenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1cc(O)cc(O)c1</td><td>3x OH</td><td class="nm" data-s="Oc1cc(O)cc(O)c1" data-f="C6H6O3" data-e="1,3,5-Benzenotriol" data-t="Fenol trihidroxilado" data-n="1,3,5-Benzenotriol (floroglucinol)">1,3,5-Benzenotriol (floroglucinol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc(C(F)(F)F)cc1</td><td>CF3 + OH</td><td class="nm" data-s="Oc1ccc(C(F)(F)F)cc1" data-f="C7H5F3O" data-e="4-(Trifluorometil)fenol" data-t="Fenol fluorado" data-n="4-(Trifluorometil)fenol">4-(Trifluorometil)fenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1ccccc1O</td><td>OCH3 + OH</td><td class="nm" data-s="COc1ccccc1O" data-f="C7H8O2" data-e="2-Metoxifenol" data-t="Alcoxi fenol" data-n="2-Metoxifenol (guayacol)">2-Metoxifenol (guayacol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>CC(=O)Oc1ccccc1</td><td>OCOCH3</td><td class="nm" data-s="CC(=O)Oc1ccccc1" data-f="C8H8O2" data-e="CH3-COO-C6H5" data-t="Ester fenilico" data-n="Fenilacetato">Fenilacetato<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">11</div>Dioles y Trioles Aromaticos</div>
+<div class="tip tg"><b>Regla:</b> Se usa sufijo <b>-diol</b>, <b>-triol</b> igual que en alcoholes, pero la cadena es el anillo aromatico.</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>Oc1ccccc1O</td><td>2x OH en C1,C2</td><td class="nm" data-s="Oc1ccccc1O" data-f="C6H6O2" data-e="1,2-Benzenodiol" data-t="Catecol" data-n="1,2-Benzenodiol (piretol)">1,2-Benzenodiol (piretol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1cc(O)ccc1</td><td>2x OH en C1,C3</td><td class="nm" data-s="Oc1cc(O)ccc1" data-f="C6H6O2" data-e="1,3-Benzenodiol" data-t="Resorcinol" data-n="1,3-Benzenodiol (resorcinol)">1,3-Benzenodiol (resorcinol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc(O)cc1</td><td>2x OH en C1,C4</td><td class="nm" data-s="Oc1ccc(O)cc1" data-f="C6H6O2" data-e="1,4-Benzenodiol" data-t="Hidroquinona" data-n="1,4-Benzenodiol (hidroquinona)">1,4-Benzenodiol (hidroquinona)<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1cc(O)cc(O)c1</td><td>3x OH</td><td class="nm" data-s="Oc1cc(O)cc(O)c1" data-f="C6H6O3" data-e="1,3,5-Benzenotriol" data-t="Triol aromatico" data-n="1,3,5-Benzenotriol (floroglucinol)">1,3,5-Benzenotriol (floroglucinol)<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">12</div>Fenoles Policiclicos (Naftoles)</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>Oc1ccc2ccccc2c1</td><td>OH en C1 naftaleno</td><td class="nm" data-s="Oc1ccc2ccccc2c1" data-f="C10H8O" data-e="1-Naftol" data-t="Fenol policiclico" data-n="1-Naftol">1-Naftol<span class="ch">clic para ver</span></td></tr>
+<tr><td>c1ccc2ccccc2c1O</td><td>OH en C2 naftaleno</td><td class="nm" data-s="c1ccc2ccccc2c1O" data-f="C10H8O" data-e="2-Naftol" data-t="Fenol policiclico" data-n="2-Naftol">2-Naftol<span class="ch">clic para ver</span></td></tr>
+<tr><td>Oc1ccc2cc(O)ccc2c1</td><td>2x OH naftaleno</td><td class="nm" data-s="Oc1ccc2cc(O)ccc2c1" data-f="C10H8O2" data-e="2,6-Naftalenodiol" data-t="Naftodiols" data-n="2,6-Naftalenodiol">2,6-Naftalenodiol<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">13</div>Tabla Resumen: SMILES de Fenoles</div>
+<div class="fb">Fenol base: c1ccc(O)cc1</div>
+<table>
+<tr><th>Grupo</th><th>SMILES</th><th>Ejemplo</th></tr>
+<tr><td>Anillo aromatico</td><td>c1...c1</td><td>c1ccccc1 = benceno</td></tr>
+<tr><td>-OH en anillo</td><td>(O) o O</td><td>c1ccc(O)cc1 = fenol</td></tr>
+<tr><td>-CH3 en anillo</td><td>C + c1</td><td>Cc1ccccc1O = o-cresol</td></tr>
+<tr><td>-Cl en anillo</td><td>Cl + c1</td><td>Clc1ccccc1O = 2-clorofenol</td></tr>
+<tr><td>-Br en anillo</td><td>Br + c1</td><td>Brc1ccccc1O = 2-bromofenol</td></tr>
+<tr><td>-NH2 en anillo</td><td>N + c1</td><td>Nc1ccccc1O = 2-aminofenol</td></tr>
+<tr><td>-NO2 en anillo</td><td>[N+](=O) + c1</td><td>[O-][N+](=O)c1ccccc1O = 2-nitrofenol</td></tr>
+<tr><td>-OCH3 en anillo</td><td>CO + c1</td><td>COc1ccccc1O = 2-metoxifenol</td></tr>
+<tr><td>2x OH (orto)</td><td>Oc1ccccc1O</td><td>1,2-Benzenodiol</td></tr>
+<tr><td>2x OH (para)</td><td>Oc1ccc(O)cc1</td><td>1,4-Benzenodiol</td></tr>
+</table>
+<div class="tip ty"><b>Clave:</b> En SMILES aromaticos los carbonos del anillo son <b>c</b> (minuscula), no C (mayuscula). Esto indica aromaticidad (delocalizacion de electrones pi).</div>
+</div>
+
+
+<div class="sec">
+<div class="sh"><div class="n">14</div>Eteres - Conceptos Basicos</div>
+<div class="tip tg"><b>Eter:</b> Oxigeno unido a <b>dos grupos</b> carbonados: R-O-R'. El O esta como <b>puente</b> entre dos cadenas.</div>
+<div class="tip ty"><b>Diferencia clave:</b> Alcoholes = R-OH | Eteres = R-O-R'. El O no tiene H unido.</div>
+<div class="pb">SMILES: El <b>O</b> esta enmedio de dos cadenas, sin parentesis</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>COC</td><td>CH3-O-CH3</td><td class="nm" data-s="COC" data-f="C2H6O" data-e="CH3-O-CH3" data-t="Eter simple" data-n="Metoximetano (dimetileter)">Metoximetano (dimetileter)<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCOCC</td><td>CH3-CH2-O-CH2-CH3</td><td class="nm" data-s="CCOCC" data-f="C4H10O" data-e="CH3-CH2-O-CH2-CH3" data-t="Eter simple" data-n="Etociletano (dietileter)">Etociletano (dietileter)<span class="ch">clic para ver</span></td></tr>
+<tr><td>COCC</td><td>CH3-O-CH2-CH3</td><td class="nm" data-s="COCC" data-f="C3H8O" data-e="CH3-O-CH2-CH3" data-t="Eter asim" data-n="Metoxietano">Metoxietano<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCOC</td><td>CH3-CH2-O-CH3</td><td class="nm" data-s="CCOC" data-f="C3H8O" data-e="CH3-CH2-O-CH3" data-t="Eter asim" data-n="Etocimetano">Etocimetano<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCCOCCC</td><td>CH3-(CH2)2-O-(CH2)2-CH3</td><td class="nm" data-s="CCCOCCC" data-f="C6H14O" data-e="CH3-(CH2)2-O-(CH2)2-CH3" data-t="Eter simple" data-n="Propoxipropano">Propoxipropano (dipropileter)<span class="ch">clic para ver</span></td></tr>
+<tr><td>CC(C)OC(C)C</td><td>(CH3)2CH-O-CH(CH3)2</td><td class="nm" data-s="CC(C)OC(C)C" data-f="C6H14O" data-e="(CH3)2CH-O-CH(CH3)2" data-t="Eter ramificado" data-n="2-Isopropoxipropano">2-Isopropoxipropano (diisopropileter)<span class="ch">clic para ver</span></td></tr>
+<tr><td>COCCC</td><td>CH3-O-(CH2)2-CH3</td><td class="nm" data-s="COCCC" data-f="C4H10O" data-e="CH3-O-(CH2)2-CH3" data-t="Eter asim" data-n="Metoxipropano">Metoxipropano<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCCOC</td><td>CH3-(CH2)2-O-CH3</td><td class="nm" data-s="CCCOC" data-f="C4H10O" data-e="CH3-(CH2)2-O-CH3" data-t="Eter asim" data-n="Propoximetano">Propoximetano<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="tip ty"><b>Como leer SMILES de eteres:</b> Lee de izquierda a derecha. El O entre dos cadenas es el puente de oxigeno.</div>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">15</div>Eteres Aromaticos</div>
+<div class="tip tg"><b>Eter aromatico:</b> Uno de los grupos R es un anillo de benceno. En SMILES: <b>O + c1...c1</b></div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>COc1ccccc1</td><td>CH3-O-C6H5</td><td class="nm" data-s="COc1ccccc1" data-f="C7H8O" data-e="CH3-O-C6H5" data-t="Eter aromatico" data-n="Metoxibenceno (anisol)">Metoxibenceno (anisol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCOc1ccccc1</td><td>CH3-CH2-O-C6H5</td><td class="nm" data-s="CCOc1ccccc1" data-f="C8H10O" data-e="CH3-CH2-O-C6H5" data-t="Eter aromatico" data-n="Etocibenceno (fenetol)">Etocibenceno (fenetol)<span class="ch">clic para ver</span></td></tr>
+<tr><td>CCCOC1=CC=CC=C1</td><td>CH3-(CH2)2-O-C6H5</td><td class="nm" data-s="CCCOC1=CC=CC=C1" data-f="C9H12O" data-e="CH3-(CH2)2-O-C6H5" data-t="Eter aromatico" data-n="Propoxibenceno">Propoxibenceno<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1ccc(C)cc1</td><td>CH3-O-C6H4-CH3</td><td class="nm" data-s="COc1ccc(C)cc1" data-f="C8H10O" data-e="CH3-O-C6H4-CH3" data-t="Eter arom sust" data-n="1-Metoxi-4-metilbenceno">1-Metoxi-4-metilbenceno<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1ccc(N)cc1</td><td>CH3-O-C6H4-NH2</td><td class="nm" data-s="COc1ccc(N)cc1" data-f="C7H9NO" data-e="CH3-O-C6H4-NH2" data-t="Eter arom amino" data-n="4-Metoxianilina">4-Metoxianilina<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1cc(Cl)ccc1</td><td>CH3-O-C6H4-Cl</td><td class="nm" data-s="COc1cc(Cl)ccc1" data-f="C7H7ClO" data-e="CH3-O-C6H4-Cl" data-t="Eter arom halo" data-n="1-Cloro-4-metoxibenceno">1-Cloro-4-metoxibenceno<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1ccc(O)cc1</td><td>CH3-O-C6H4-OH</td><td class="nm" data-s="COc1ccc(O)cc1" data-f="C7H8O2" data-e="CH3-O-C6H4-OH" data-t="Eter-fenol" data-n="4-Metoxifenol">4-Metoxifenol<span class="ch">clic para ver</span></td></tr>
+<tr><td>COc1ccccc1C=O</td><td>CH3-O-C6H4-CHO</td><td class="nm" data-s="COc1ccccc1C=O" data-f="C8H8O2" data-e="CH3-O-C6H4-CHO" data-t="Eter-aldehido" data-n="4-Metoxibenzaldehido">4-Metoxibenzaldehido<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">16</div>Eteres Ciclicos (Oxa-ciclos)</div>
+<div class="tip tg"><b>Eter ciclico:</b> El oxigeno esta <b>dentro</b> del anillo. En SMILES: <b>O</b> entre atomos dentro de <b>C1...C1</b></div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Anillo</th><th>Nombre IUPAC</th></tr>
+<tr><td>C1CO1</td><td>Triangulo con O</td><td>3 miembros</td><td class="nm" data-s="C1CO1" data-f="C2H4O" data-e="Oxirano (epoxido)" data-t="Eter ciclico" data-n="Oxirano (epoxido)">Oxirano (epoxido)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C1COC1</td><td>Cuadrado con O</td><td>4 miembros</td><td class="nm" data-s="C1COC1" data-f="C3H6O" data-e="Oxetano" data-t="Eter ciclico" data-n="Oxetano">Oxetano<span class="ch">clic para ver</span></td></tr>
+<tr><td>C1CCOC1</td><td>Pentagono con O</td><td>5 miembros</td><td class="nm" data-s="C1CCOC1" data-f="C4H8O" data-e="Oxolano (THF)" data-t="Eter ciclico" data-n="Oxolano (THF)">Oxolano (THF)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C1CCOCC1</td><td>Hexagono con O</td><td>6 miembros</td><td class="nm" data-s="C1CCOCC1" data-f="C5H10O" data-e="Oxano" data-t="Eter ciclico" data-n="Oxano (tetrahidropirano)">Oxano (tetrahidropirano)<span class="ch">clic para ver</span></td></tr>
+<tr><td>C1CCCOCC1</td><td>Heptagono con O</td><td>7 miembros</td><td class="nm" data-s="C1CCCOCC1" data-f="C6H12O" data-e="Oxepano" data-t="Eter ciclico" data-n="Oxepano">Oxepano<span class="ch">clic para ver</span></td></tr>
+</table>
+<div class="tip ty"><b>Como leer:</b> El O dentro del ciclo indica que es parte del anillo. Ej: C1CCOC1 = C-O-C-C-C cerrando ciclo.</div>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">17</div>Eteres con Sustituyentes y Halogenos</div>
+<table>
+<tr><th>SMILES</th><th>Estructura</th><th>Nombre IUPAC</th></tr>
+<tr><td>ClCOCC</td><td>Cl-CH2-O-CH2-CH3</td><td class="nm" data-s="ClCOCC" data-f="C3H7ClO" data-e="Cl-CH2-O-CH2-CH3" data-t="Haloeter" data-n="1-Cloro-2-etoxietano">1-Cloro-2-etoxietano<span class="ch">clic para ver</span></td></tr>
+<tr><td>BrCCOC</td><td>Br-CH2-CH2-O-CH3</td><td class="nm" data-s="BrCCOC" data-f="C3H7BrO" data-e="Br-CH2-CH2-O-CH3" data-t="Haloeter" data-n="2-Bromooxietil metil eter">2-Bromooxietil metil eter<span class="ch">clic para ver</span></td></tr>
+<tr><td>FC(F)(F)COC</td><td>CF3-CH2-O-CH3</td><td class="nm" data-s="FC(F)(F)COC" data-f="C3H5F3O" data-e="CF3-CH2-O-CH3" data-t="Fluoroeter" data-n="1,1,1-Trifluoro-2-metoxietano">1,1,1-Trifluoro-2-metoxietano<span class="ch">clic para ver</span></td></tr>
+<tr><td>ClCOCCl</td><td>Cl-CH2-O-CH2-Cl</td><td class="nm" data-s="ClCOCCl" data-f="C2H4Cl2O" data-e="Cl-CH2-O-CH2-Cl" data-t="Dihaloeter" data-n="Bis(clorometil)eter">Bis(clorometil)eter<span class="ch">clic para ver</span></td></tr>
+<tr><td>O=COC</td><td>CH3-O-CO-H</td><td class="nm" data-s="O=COC" data-f="C2H4O2" data-e="CH3-O-CO-H" data-t="Ester" data-n="Metil formiato">Metil formiato<span class="ch">clic para ver</span></td></tr>
+<tr><td>O=C(OCC)CC</td><td>CH3-CH2-CO-O-CH2-CH3</td><td class="nm" data-s="O=C(OCC)CC" data-f="C5H10O2" data-e="CH3-CH2-CO-O-CH2-CH3" data-t="Ester" data-n="Etil propanoato">Etil propanoato<span class="ch">clic para ver</span></td></tr>
+</table>
+</div>
+
+<div class="sec">
+<div class="sh"><div class="n">18</div>Tabla Resumen: SMILES de Eteres</div>
+<div class="fb">Eter basico: R-O-R' (el O es puente entre dos cadenas)</div>
+<table>
+<tr><th>Tipo</th><th>SMILES</th><th>Ejemplo</th></tr>
+<tr><td>Eter simple</td><td>R-O-R'</td><td>COC = dimetileter</td></tr>
+<tr><td>Eter asimetrico</td><td>R-O-R'</td><td>COCC = metil etil eter</td></tr>
+<tr><td>Eter ramificado</td><td>R-O-R' con ()</td><td>CC(C)OC(C)C = diisopropileter</td></tr>
+<tr><td>Eter aromatico</td><td>R-O-c1...c1</td><td>COc1ccccc1 = anisol</td></tr>
+<tr><td>Eter ciclico 3</td><td>C1CO1</td><td>Oxirano (epoxido)</td></tr>
+<tr><td>Eter ciclico 4</td><td>C1COC1</td><td>Oxetano</td></tr>
+<tr><td>Eter ciclico 5</td><td>C1CCOC1</td><td>Oxolano (THF)</td></tr>
+<tr><td>Eter ciclico 6</td><td>C1CCOCC1</td><td>Oxano</td></tr>
+<tr><td>Haloeter</td><td>Cl + O + R</td><td>ClCOCC = 1-cloro-2-etoxietano</td></tr>
+<tr><td>Eter con OH</td><td>O + R + O</td><td>OCCOCC = dietilenglicol</td></tr>
+</table>
+<div class="tip ty"><b>Clave SMILES:</b> El <b>O</b> entre dos cadenas = eter. El <b>O</b> dentro de <b>C1...C1</b> = eter ciclico. El <b>O</b> al final = alcohol.</div>
+</div>
+
+<script>
+function openModal(el){
+  var s=el.getAttribute('data-s'),f=el.getAttribute('data-f'),e=el.getAttribute('data-t');
+  var ti=el.getAttribute('data-t'),n=el.getAttribute('data-n');
+  document.getElementById('mt').textContent=n;
+  document.getElementById('ms').textContent=ti;
+  document.getElementById('mf').textContent=f;
+  document.getElementById('me').textContent=e;
+  document.getElementById('mti').textContent=ti;
+  document.getElementById('msm').textContent=s;
+  document.getElementById('mfn').textContent=n;
+  var mc=document.getElementById('mc');
+  mc.innerHTML='<span class="loader">Cargando estructura...</span>';
+  var img=new Image();
+  img.onload=function(){mc.innerHTML='';mc.appendChild(img)};
+  img.onerror=function(){mc.innerHTML='<span style="color:#e74c3c">Error cargando imagen. Verifica conexion.</span>'};
+  img.src='https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/'+encodeURIComponent(s)+'/PNG?image_size=400x400';
+  document.getElementById('ov').classList.add('on');
+}
+document.querySelectorAll('td.nm').forEach(function(td){td.addEventListener('click',function(){openModal(this)})});
+document.getElementById('mx').addEventListener('click',function(){document.getElementById('ov').classList.remove('on')});
+document.getElementById('ov').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('ov').classList.remove('on')});
+</script>
+</body>
+</html>
